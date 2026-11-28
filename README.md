@@ -43,3 +43,15 @@ Trong Android Studio chọn Build > Generate Signed Bundle / APK > APK.
 
 ## Lưu ý dữ liệu / đồng bộ
 Bản khởi tạo hiện lưu local trên trình duyệt và có API cloud. Cơ chế đồng bộ hiện tại là bản nền tảng ban đầu, ưu tiên giữ dữ liệu local và bổ sung bản ghi từ cloud; chưa phải hệ thống đồng bộ xung đột nhiều thiết bị hoàn chỉnh. Trước khi vận hành cửa hàng thật cần nâng cấp đồng bộ theo phiên bản từng bản ghi, xử lý xóa đồng bộ, phân quyền, kiểm thử phục hồi và sao lưu tự động.
+
+
+## Nghiệp vụ đồ second hand SII SHOP (bản cập nhật)
+
+- Nhập nguyên kiện: nhập mã kiện, nhóm hàng, tổng số món nhận, số món hỏng, tiền mua kiện, vận chuyển và xử lý.
+- Giá vốn mỗi món được chia đều trên **tổng số món nhận được**, bao gồm cả món hỏng: (tiền mua + vận chuyển + xử lý) / tổng số món.
+- Món đạt chuẩn được đưa vào tồn kho; món hỏng không nhập tồn mà được ghi thành khoản chi “Hàng hỏng / mất vốn” riêng. Như vậy tổng vốn kiện được đối chiếu giữa hàng đạt chuẩn và phần mất vốn.
+- Nhập lẻ: ghi số lượng và đơn giá; giá vốn sản phẩm được cập nhật theo bình quân gia quyền trên tồn hiện tại.
+- Khi bán, ứng dụng lưu ảnh chụp giá vốn tại thời điểm bán để báo cáo không bị thay đổi khi giá vốn sản phẩm cập nhật về sau.
+- Danh sách kiện, giao dịch, khoản mất vốn được lưu offline, đưa vào sao lưu JSON và đồng bộ như các dữ liệu khác.
+
+Lưu ý: đây là bản nền tảng quản trị nội bộ; cần kiểm thử với dữ liệu thực tế trước khi dùng làm sổ kế toán/thuế chính thức.
