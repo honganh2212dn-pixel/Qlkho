@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#075b49"><meta name="description" content="Quản lý cửa hàng thời trang - Fashion Business Pro">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css">
+<title>SII SHOP · Quản lý đồ second hand</title></head><body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div><b>SII SHOP</b><small>SECOND HAND</small></div></div>
+  <div class="store-label">QUẢN LÝ CỬA HÀNG</div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="dashboard">▦ <span>Tổng quan</span></button>
+    <button class="nav-item" data-page="products">◇ <span>Sản phẩm & tồn kho</span></button>
+    <button class="nav-item" data-page="transactions">⇄ <span>Nhập / Bán hàng</span></button>
+    <button class="nav-item" data-page="expenses">▤ <span>Chi phí & khấu hao</span></button>
+    <button class="nav-item" data-page="reports">▥ <span>Báo cáo & hòa vốn</span></button>
+    <button class="nav-item" data-page="settings">⚙ <span>Cài đặt & đồng bộ</span></button>
+  </nav>
+  <div class="sidebar-bottom"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">Đang lưu trên thiết bị</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">SII SHOP · SECOND HAND MANAGEMENT</div><h1 id="pageTitle">Tổng quan kinh doanh</h1></div><div class="top-actions"><span class="date-pill" id="today"></span><button class="avatar">FB</button></div></header>
+<section id="page-dashboard" class="page active">
+  <div class="welcome"><div><div class="eyebrow light">BẢNG ĐIỀU KHIỂN</div><h2>Chào mừng đến SII SHOP!</h2><p>Quản lý đồ second hand · nhập kiện, nhập lẻ và tính lãi từng món.</p></div><div class="welcome-icon">✦</div></div>
+  <div class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span>Doanh thu hôm nay</span><i>↗</i></div><strong id="todayRevenue">0 ₫</strong><small class="muted">Tổng tiền bán hàng</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Lợi nhuận tạm tính</span><i>◈</i></div><strong id="todayProfit">0 ₫</strong><small class="muted">Doanh thu trừ giá vốn & chi phí ngày</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Sản phẩm đang quản lý</span><i>◇</i></div><strong id="productCount">0</strong><small class="muted">Mẫu hàng trong danh mục</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Giá trị tồn kho</span><i>▤</i></div><strong id="stockValue">0 ₫</strong><small class="muted">Theo giá nhập</small></article>
+  </div>
+  <div class="grid-two"><article class="panel"><div class="panel-head"><div><h3>Hoạt động gần đây</h3><p>Những giao dịch mới nhất</p></div><button class="text-btn" data-goto="transactions">Xem giao dịch →</button></div><div id="recentList" class="empty">Chưa có giao dịch. Hãy thêm lần nhập hoặc bán đầu tiên.</div></article>
+  <article class="panel"><div class="panel-head"><div><h3>Tình hình kho</h3><p>Cảnh báo hàng hóa</p></div></div><div class="stock-summary"><div><span class="stock-icon">◇</span><div><b id="stockUnits">0</b><small>Tổng sản phẩm tồn</small></div></div><div><span class="stock-icon warn">!</span><div><b id="lowStock">0</b><small>Sản phẩm sắp hết (≤ 3)</small></div></div></div><div class="tip">Mẹo: Cập nhật số lượng và giá bán thường xuyên để báo cáo chính xác.</div></article></div>
+</section>
+<section id="page-products" class="page">
+  <div class="toolbar"><div><h2>Danh mục sản phẩm</h2><p>Quản lý mẫu mã, size, màu sắc và tồn kho.</p></div><button class="primary" id="addProduct">＋ Thêm sản phẩm</button></div>
+  <div class="filters"><input id="productSearch" placeholder="Tìm tên hoặc mã sản phẩm..."><select id="categoryFilter"><option value="">Tất cả loại sản phẩm</option><option>Áo</option><option>Quần</option><option>Váy</option><option>Đầm</option><option>Giày dép</option><option>Phụ kiện</option><option>Khác</option></select></div>
+  <div class="panel table-wrap"><table><thead><tr><th>SẢN PHẨM</th><th>PHÂN LOẠI</th><th>SIZE / MÀU</th><th>GIÁ NHẬP</th><th>GIÁ BÁN</th><th>TỒN</th><th></th></tr></thead><tbody id="productRows"></tbody></table><div id="productEmpty" class="empty">Chưa có sản phẩm. Chọn “Thêm sản phẩm” để bắt đầu.</div></div>
+</section>
+<section id="page-transactions" class="page">
+ <div class="toolbar"><div><h2>Nhập hàng & bán hàng</h2><p>Nhập kiện được chia đều giá vốn; hàng hỏng ghi nhận thành khoản mất vốn riêng.</p></div><div class="button-row"><button class="secondary" id="addLot">＋ Nhập nguyên kiện</button><button class="secondary" id="addImport">＋ Nhập lẻ</button><button class="primary" id="addSale">＋ Bán hàng</button></div></div>
+ <div class="panel table-wrap"><table><thead><tr><th>NGÀY</th><th>LOẠI</th><th>SẢN PHẨM</th><th>SỐ LƯỢNG</th><th>ĐƠN GIÁ</th><th>THÀNH TIỀN</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table><div id="transactionEmpty" class="empty">Chưa có giao dịch.</div></div>
+ <div class="panel table-wrap" style="margin-top:16px"><div class="panel-head"><div><h3>Theo dõi các kiện hàng</h3><p>Giá vốn kiện chia đều trên tổng số món nhận; hàng hỏng được ghi nhận riêng thành mất vốn.</p></div></div><table><thead><tr><th>MÃ KIỆN</th><th>NGÀY NHẬP</th><th>NHÓM HÀNG</th><th>TỔNG MÓN</th><th>ĐẠT</th><th>HỎNG</th><th>TỔNG VỐN</th><th>VỐN / MÓN</th><th>MẤT VỐN</th></tr></thead><tbody id="lotRows"></tbody></table><div id="lotEmpty" class="empty">Chưa có kiện hàng nào.</div></div>
+</section>
+<section id="page-expenses" class="page">
+ <div class="toolbar"><div><h2>Chi phí & khấu hao</h2><p>Ghi nhận chi phí vận hành và phân bổ khấu hao tài sản.</p></div><button class="primary" id="addExpense">＋ Thêm chi phí</button></div>
+ <div class="stats-grid compact"><article class="stat-card"><span>Chi phí tháng này</span><strong id="monthExpense">0 ₫</strong></article><article class="stat-card"><span>Khấu hao tháng này</span><strong id="monthDep">0 ₫</strong></article></div>
+ <div class="panel table-wrap"><table><thead><tr><th>NGÀY</th><th>KHOẢN CHI</th><th>LOẠI</th><th>GIÁ TRỊ / THÁNG</th><th>GHI CHÚ</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table><div id="expenseEmpty" class="empty">Chưa ghi nhận chi phí.</div></div>
+</section>
+<section id="page-reports" class="page">
+ <div class="toolbar"><div><h2>Báo cáo kinh doanh</h2><p>Doanh thu, giá vốn, lợi nhuận và điểm hòa vốn.</p></div><div class="button-row"><input type="month" id="reportMonth"><button class="secondary" id="exportCsv">↓ Xuất CSV</button></div></div>
+ <div class="stats-grid"><article class="stat-card"><span>Doanh thu tháng</span><strong id="rRevenue">0 ₫</strong></article><article class="stat-card"><span>Giá vốn hàng bán</span><strong id="rCogs">0 ₫</strong></article><article class="stat-card"><span>Chi phí tháng</span><strong id="rCosts">0 ₫</strong></article><article class="stat-card"><span>Lợi nhuận ước tính</span><strong id="rProfit">0 ₫</strong></article></div>
+ <div class="grid-two"><article class="panel"><h3>Điểm hòa vốn</h3><p class="muted">Tính theo chi phí cố định và tỷ lệ lãi góp.</p><div class="break-even"><span>Doanh thu cần đạt</span><strong id="breakEven">0 ₫</strong></div><div class="metric-line"><span>Tỷ lệ lãi góp</span><b id="contribution">0%</b></div><div class="metric-line"><span>Doanh thu hiện tại</span><b id="currentRevenue">0 ₫</b></div><div class="progress"><span id="beProgress"></span></div><small class="muted" id="beNote">Nhập chi phí và giao dịch để tính điểm hòa vốn.</small></article><article class="panel"><h3>Hiệu quả theo ngày</h3><p class="muted">Tổng hợp các giao dịch bán trong tháng.</p><div id="dailyReport" class="daily-list empty">Chưa có dữ liệu.</div></article></div>
+ <p class="footnote">Lưu ý: Lợi nhuận là số liệu quản trị ước tính, chưa bao gồm thuế và các khoản điều chỉnh chưa ghi nhận. Điểm hòa vốn dùng tỷ lệ lãi góp trên doanh thu.</p>
+</section>
+<section id="page-settings" class="page">
+ <div class="toolbar"><div><h2>Cài đặt & đồng bộ</h2><p>Thiết lập giá bán, tài khoản và sao lưu dữ liệu.</p></div></div>
+ <div class="grid-two"><article class="panel"><h3>Thiết lập giá bán đề xuất</h3><p class="muted">Giá đề xuất = giá vốn từng món + chi phí phụ + biên lợi nhuận mục tiêu.</p><label>Biên lợi nhuận mục tiêu (%)</label><input id="marginSetting" type="number" min="0" max="500" value="40"><label>Chi phí phụ trên mỗi sản phẩm (₫)</label><input id="extraCostSetting" type="number" min="0" value="0"><button class="primary full" id="saveSettings">Lưu thiết lập</button></article>
+ <article class="panel"><h3>Tài khoản & đồng bộ đám mây</h3><p class="muted">Đăng ký hoặc đăng nhập để đồng bộ dữ liệu giữa các thiết bị.</p><label>Email</label><input id="email" type="email" placeholder="email@example.com"><label>Mật khẩu (tối thiểu 8 ký tự)</label><input id="password" type="password" placeholder="••••••••"><div class="button-row"><button class="primary" id="register">Đăng ký</button><button class="secondary" id="login">Đăng nhập</button></div><div class="sync-status" id="accountStatus">Chưa đăng nhập. Dữ liệu vẫn được lưu trên thiết bị này.</div><button class="secondary full" id="syncNow">↻ Đồng bộ ngay</button><button class="text-btn" id="logout">Đăng xuất</button></article></div>
+ <div class="panel backup-panel"><div><h3>Sao lưu dữ liệu</h3><p class="muted">Tải bản sao JSON để lưu an toàn hoặc khôi phục trên thiết bị khác.</p></div><div class="button-row"><button class="secondary" id="backup">↓ Sao lưu</button><label class="file-button">↑ Khôi phục<input id="restore" type="file" accept="application/json"></label></div></div>
+ <p class="footnote">Cloud API mặc định dùng cùng máy chủ đang chạy ứng dụng. Khi triển khai thực tế, hãy bật HTTPS, đặt JWT_SECRET riêng và sao lưu cơ sở dữ liệu định kỳ.</p>
+</section>
+</main></div>
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><div><div class="eyebrow">SII SHOP · SECOND HAND</div><h2 id="modalTitle">Thông tin</h2></div><button class="close" value="cancel">×</button></div><div id="modalBody" class="modal-body"></div><div class="modal-actions"><button class="secondary" value="cancel">Hủy</button><button class="primary" id="modalSave" value="default">Lưu thông tin</button></div></form></dialog>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script></body></html>
