@@ -1,57 +1,36 @@
-# FASHION BUSINESS PRO
+# SII SHOP
 
-Ứng dụng quản lý cửa hàng thời trang mới, độc lập với các dự án trước.
+Ứng dụng web quản lý cửa hàng đồ second hand. Đây là dự án mới độc lập, không dùng chung mã nguồn hoặc dữ liệu với Quanlykho.
 
 ## Tính năng trong bản khởi tạo
-- Danh mục sản phẩm: tên, mã, loại, size, màu, giá nhập, giá bán, tồn đầu kỳ.
-- Ghi nhận nhập hàng và bán hàng; tự tính tồn kho; chặn bán vượt tồn.
-- Giá bán đề xuất theo giá nhập + chi phí phụ + biên lợi nhuận mục tiêu.
-- Chi phí cố định, biến đổi và khấu hao theo số tháng.
-- Báo cáo doanh thu, giá vốn, chi phí, lợi nhuận và điểm hòa vốn theo tháng.
-- Lưu cục bộ, PWA cache cơ bản, xuất CSV, sao lưu/khôi phục JSON.
-- API đăng ký/đăng nhập và đồng bộ dữ liệu qua máy chủ SQLite.
-- Có cấu hình Capacitor để đóng gói Android.
+- Dashboard doanh thu, lãi gộp, tồn kho và lợi nhuận tạm tính.
+- Danh mục sản phẩm, SKU, thương hiệu, size, màu, tình trạng, giá vốn, giá bán, số lượng.
+- Chụp ảnh sản phẩm bằng camera điện thoại hoặc chọn ảnh từ thư viện.
+- Nhập nguyên kiện: tổng giá mua + vận chuyển + xử lý được chia đều cho toàn bộ số món nhận về, bao gồm món hỏng. Hàng tốt vào tồn kho; phần vốn của hàng hỏng được ghi thành mất vốn riêng.
+- Nhập lẻ với giá vốn riêng.
+- Bán hàng, trừ tồn kho và tính lãi gộp.
+- Ghi nhận chi phí và báo cáo theo khoảng ngày.
+- Sao lưu dữ liệu ra JSON.
+- Giao diện responsive, có PWA để cài lên màn hình chính.
 
 ## Chạy thử trên máy tính
-Yêu cầu Node.js 20+.
+Yêu cầu Node.js 20 trở lên.
+
 ```bash
 npm install
-cp .env.example .env
-# Sửa JWT_SECRET thành chuỗi bí mật dài
 npm start
 ```
-Mở http://localhost:3000
 
-## Triển khai web
-Đưa toàn bộ mã nguồn lên máy chủ Node.js hỗ trợ lưu trữ bền vững. Cấu hình:
-- `PORT`: cổng do nền tảng cấp.
-- `JWT_SECRET`: chuỗi ngẫu nhiên dài, bắt buộc thay giá trị mẫu.
-- Bảo đảm thư mục `data/` và file `fashion.sqlite` được lưu bền vững.
-- Bật HTTPS trước khi sử dụng dữ liệu thật.
-- Sao lưu `data/fashion.sqlite` định kỳ.
+Mở `http://localhost:3000`.
 
-## Đóng gói APK Android
-Cần máy tính có Node.js, Android Studio và Android SDK:
-```bash
-npm install
-npx cap add android
-npx cap sync android
-npx cap open android
-```
-Trong Android Studio chọn Build > Generate Signed Bundle / APK > APK.
-Để APK đồng bộ cloud với website, cấu hình địa chỉ API production HTTPS trong `public/app.js` thay `const API="/api"` bằng URL máy chủ, đồng thời cấu hình CORS trên server cho domain của app. Khi dùng Capacitor, cần kiểm thử trên thiết bị thật và thiết lập URL API chính xác.
+## Deploy Railway
+1. Tạo repository GitHub mới, ví dụ `SII-SHOP` và tải toàn bộ nội dung thư mục này lên root.
+2. Tạo Railway project từ repository.
+3. Thêm persistent volume và mount tại `/data`.
+4. Thêm biến môi trường `DATA_DIR=/data`.
+5. Railway tự dùng lệnh `npm start`; cổng lấy từ biến `PORT`.
 
-## Lưu ý dữ liệu / đồng bộ
-Bản khởi tạo hiện lưu local trên trình duyệt và có API cloud. Cơ chế đồng bộ hiện tại là bản nền tảng ban đầu, ưu tiên giữ dữ liệu local và bổ sung bản ghi từ cloud; chưa phải hệ thống đồng bộ xung đột nhiều thiết bị hoàn chỉnh. Trước khi vận hành cửa hàng thật cần nâng cấp đồng bộ theo phiên bản từng bản ghi, xử lý xóa đồng bộ, phân quyền, kiểm thử phục hồi và sao lưu tự động.
+Cơ sở dữ liệu SQLite và ảnh upload được lưu trong `DATA_DIR`. Không deploy dữ liệu thật nếu chưa gắn persistent volume và kiểm tra backup.
 
-
-## Nghiệp vụ đồ second hand SII SHOP (bản cập nhật)
-
-- Nhập nguyên kiện: nhập mã kiện, nhóm hàng, tổng số món nhận, số món hỏng, tiền mua kiện, vận chuyển và xử lý.
-- Giá vốn mỗi món được chia đều trên **tổng số món nhận được**, bao gồm cả món hỏng: (tiền mua + vận chuyển + xử lý) / tổng số món.
-- Món đạt chuẩn được đưa vào tồn kho; món hỏng không nhập tồn mà được ghi thành khoản chi “Hàng hỏng / mất vốn” riêng. Như vậy tổng vốn kiện được đối chiếu giữa hàng đạt chuẩn và phần mất vốn.
-- Nhập lẻ: ghi số lượng và đơn giá; giá vốn sản phẩm được cập nhật theo bình quân gia quyền trên tồn hiện tại.
-- Khi bán, ứng dụng lưu ảnh chụp giá vốn tại thời điểm bán để báo cáo không bị thay đổi khi giá vốn sản phẩm cập nhật về sau.
-- Danh sách kiện, giao dịch, khoản mất vốn được lưu offline, đưa vào sao lưu JSON và đồng bộ như các dữ liệu khác.
-
-Lưu ý: đây là bản nền tảng quản trị nội bộ; cần kiểm thử với dữ liệu thực tế trước khi dùng làm sổ kế toán/thuế chính thức.
+## Lưu ý bản 1.0
+Đây là bản MVP khởi tạo để chạy thử và kiểm tra nghiệp vụ. Chưa có đăng nhập/phân quyền nhân viên, đồng bộ đa cửa hàng, sửa/xóa giao dịch, in hóa đơn hoặc đóng gói APK. Dữ liệu được lưu ở máy chủ SQLite; cần bảo vệ URL quản trị và bổ sung xác thực trước khi dùng kinh doanh thực tế. Tệp JSON backup có thể tải từ nút mũi tên trên thanh đầu trang.
