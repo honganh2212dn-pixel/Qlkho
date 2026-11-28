@@ -1,1 +1,17 @@
-{"name":"SII SHOP - Quản lý second hand","short_name":"SII SHOP","start_url":"/","display":"standalone","background_color":"#f5f8f6","theme_color":"#064e3b","description":"Quản lý cửa hàng đồ second hand","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "SII SHOP - Quản lý đồ second hand",
+  "short_name": "SII SHOP",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#075b49",
+  "description": "Quản lý cửa hàng thời trang",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
