@@ -1,0 +1,6 @@
+{
+  "appId": "vn.fashionbusiness.pro",
+  "appName": "Fashion Business Pro",
+  "webDir": "public",
+  "server": { "androidScheme": "https" }
+}
